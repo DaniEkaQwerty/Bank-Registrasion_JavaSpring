@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Cache-Control"
+      content="no-cache, no-store, must-revalidate"
+    />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Form Pembukaan Rekening Baru</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f0f0f0;
+        display: flex;
+        justify-content: center;
+        padding: 30px 10px;
+      }
+
+      .card {
+        background: white;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        padding: 24px;
+        width: 100%;
+        max-width: 480px;
+      }
+
+      h2 {
+        color: #1a6abf;
+        font-size: 1.1rem;
+        margin-bottom: 16px;
+      }
+
+      .row {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 12px;
+      }
+
+      .field {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+
+      label {
+        font-size: 0.82rem;
+        margin-bottom: 4px;
+        color: #333;
+      }
+
+      input[type="text"],
+      input[type="date"],
+      input[type="number"],
+      textarea,
+      select {
+        padding: 6px 8px;
+        font-size: 0.85rem;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        outline: none;
+        width: 100%;
+      }
+
+      input:focus,
+      textarea:focus,
+      select:focus {
+        border-color: #1a6abf;
+      }
+
+      textarea {
+        resize: vertical;
+        height: 70px;
+      }
+
+      .captcha-box {
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        margin-bottom: 16px;
+        overflow: hidden;
+      }
+
+      .captcha-title {
+        font-size: 0.8rem;
+        font-weight: bold;
+        padding: 6px 10px;
+        background: #f5f5f5;
+        border-bottom: 1px solid #ccc;
+      }
+
+      .captcha-inner {
+        padding: 10px;
+      }
+
+      .captcha-display {
+        background: #111;
+        color: #00e5ff;
+        font-size: 1.6rem;
+        font-weight: bold;
+        letter-spacing: 0.3em;
+        text-align: center;
+        padding: 10px;
+        border-radius: 4px;
+        user-select: none;
+      }
+
+      .captcha-refresh {
+        display: inline-block;
+        margin-top: 6px;
+        font-size: 0.78rem;
+        color: #1a6abf;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 0;
+      }
+
+      .captcha-input {
+        margin-top: 8px;
+      }
+
+      .captcha-input input {
+        text-align: center;
+        font-size: 1rem;
+        letter-spacing: 0.15em;
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        width: 100%;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 10px;
+        background: #1a6abf;
+        color: white;
+        font-size: 0.9rem;
+        font-weight: bold;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      .btn:hover {
+        background: #155aa0;
+      }
+    </style>
+  </head>
+  <body>
+    <form class="card" method="post" th:action="@{/submit}">
+      <div th:if="${error}" style="color: red; margin-bottom: 10px">
+        <b th:text="${error}"></b>
+      </div>
+
+      <h2>Form Pembukaan Rekening Baru</h2>
+
+      <div class="row">
+        <div class="field">
+          <label>Nama Lengkap</label>
+          <input
+            type="text"
+            name="namaLengkap"
+            th:value="${nasabah.namaLengkap}"
+          />
+        </div>
+
+        <div class="field">
+          <label>NIK</label>
+          <input type="text" name="nik" th:value="${nasabah.nik}" />
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Tempat Lahir</label>
+          <input
+            type="text"
+            name="tempatLahir"
+            th:value="${nasabah.tempatLahir}"
+          />
+        </div>
+
+        <div class="field">
+          <label>Tanggal Lahir</label>
+          <input
+            type="date"
+            name="tanggalLahir"
+            th:value="${nasabah.tanggalLahir}"
+          />
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Jenis Kelamin</label>
+        <select name="jenisKelamin" th:value="${nasabah.jenisKelamin}">
+          <option>Laki-laki</option>
+          <option>Perempuan</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Alamat</label>
+        <textarea name="alamat" th:value="${nasabah.alamat}"></textarea>
+      </div>
+
+      <div class="row">
+        <div class="field">
+          <label>Produk Tabungan</label>
+          <select name="produk" th:value="${nasabah.produk}">
+            <option>Silver</option>
+            <option>Gold</option>
+            <option>Platinum</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Setoran Awal</label>
+          <input
+            type="number"
+            name="setoranAwal"
+            th:value="${nasabah.setoranAwal}"
+          />
+        </div>
+      </div>
+
+      <div class="captcha-box">
+        <div class="captcha-title">Verifikasi Keamanan</div>
+        <div class="captcha-inner">
+          <div class="captcha-display" th:text="${captchaText}"></div>
+          <button
+            type="button"
+            class="captcha-refresh"
+            onclick="location.reload()"
+          >
+            Refresh
+          </button>
+          <div class="captcha-input">
+            <input
+              type="text"
+              name="captchaInput"
+              placeholder="Ketik teks di atas"
+              maxlength="6"
+            />
+          </div>
+        </div>
+      </div>
+
+      <button class="btn" type="submit">Proses Pembukaan Rekening</button>
+    </form>
+    <form method="get" th:action="@{/result}" style="margin-left: 12px">
+      <button type="submit">link</button>
+    </form>
+  </body>
+</html>

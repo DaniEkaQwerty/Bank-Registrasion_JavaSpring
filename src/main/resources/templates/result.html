@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Monitoring Antrian Nasabah</title>
+
+    <style>
+      body {
+        font-family: Arial;
+        background: #f4f6f9;
+        padding: 30px;
+      }
+
+      .card {
+        background: white;
+        padding: 25px;
+        border-radius: 10px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      }
+
+      .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+
+      .title small {
+        color: #777;
+      }
+
+      .title h2 {
+        color: #1a6abf;
+        margin: 0;
+      }
+
+      .counter {
+        background: #f9fafc;
+        border-radius: 10px;
+        padding: 20px;
+        text-align: center;
+        width: 90px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      }
+
+      .counter h1 {
+        margin: 0;
+        color: #1a6abf;
+      }
+
+      .counter p {
+        font-size: 12px;
+        color: #777;
+        margin: 0;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        text-align: left;
+        padding: 10px;
+        border-bottom: 2px solid #ddd;
+      }
+
+      td {
+        padding: 10px;
+        border-bottom: 1px solid #eee;
+      }
+
+      .empty {
+        text-align: center;
+        color: #666;
+        padding: 20px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <div class="header">
+        <div class="title">
+          <small>Monitoring System</small>
+          <h2>Antrean Nasabah</h2>
+        </div>
+
+        <div class="counter">
+          <h1 th:text="${antrian}">0</h1>
+          <p>Total Antrian</p>
+        </div>
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>Nama</th>
+            <th>Tempat/Tgl Lahir</th>
+            <th>Tabungan</th>
+            <th>Setoran</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr th:each="data : ${listNasabah}">
+            <td th:text="${data.namaLengkap}"></td>
+
+            <td>
+              <span th:text="${data.tempatLahir}"></span>,
+              <span th:text="${data.tanggalLahir}"></span>
+            </td>
+
+            <td th:text="${data.produk}"></td>
+
+            <td>
+              Rp
+              <span
+                th:text="${#numbers.formatInteger(data.setoranAwal,0,'POINT')}"
+              ></span>
+            </td>
+          </tr>
+
+          <tr th:if="${#lists.isEmpty(listNasabah)}">
+            <td colspan="4" class="empty">
+              Belum ada antrean nasabah hari ini.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>
